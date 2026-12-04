@@ -1,0 +1,13 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --python 3.13 --with pytest --with beautifulsoup4 --with lxml --with pymupdf pytest -q artifact-to-google-doc/tests

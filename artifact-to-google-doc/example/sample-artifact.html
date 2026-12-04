@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverbend bike counters 2025 (sample report)</title>
+<style>
+  :root { --ink:#16202e; --muted:#5b667a; --rule:#d6dbe4; --accent:#1d5fa8; --accent-soft:#dbe7f5;
+          --good:#2f7d4f; --warn:#c9772b; --grey:#9aa5b6; --paper:#fff; --bg:#f4f6f9; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  .page { max-width:860px; margin:0 auto; padding:40px 28px 64px; background:var(--paper); }
+  .eyebrow, .label { text-transform:uppercase; letter-spacing:.08em; font-size:12px; font-weight:700; color:var(--accent); margin:0; }
+  h1 { font-size:38px; line-height:1.1; margin:6px 0 14px; }
+  h2 { font-size:28px; line-height:1.15; margin:4px 0 12px; }
+  h3 { font-size:17px; margin:26px 0 8px; }
+  .lead { font-size:19px; margin:0 0 22px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; border-top:2px solid var(--ink); padding-top:14px; }
+  .stat b { display:block; font-size:28px; line-height:1.1; }
+  .stat span { color:var(--muted); font-size:13px; }
+  nav.toc { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; margin-top:22px; }
+  nav.toc a { color:var(--accent); text-decoration:none; }
+  section { margin-top:52px; }
+  .bars { display:grid; gap:6px; }
+  .bar { display:grid; grid-template-columns:170px 70px 1fr; align-items:center; font-size:14px; }
+  .bar .val { font-weight:700; text-align:right; padding-right:14px; }
+  .bar .track { background:var(--accent-soft); height:12px; border-radius:3px; }
+  .bar .fill { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .stack { display:flex; gap:2px; height:18px; }
+  .stack i { display:block; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13px; margin:6px 0 0; }
+  .legend i { display:inline-block; width:10px; height:10px; margin-right:5px; }
+  table.data { width:100%; border-collapse:collapse; font-size:14px; }
+  table.data th { text-align:left; font-size:12px; color:var(--muted); border-bottom:1.5px solid var(--ink); padding:6px 8px 6px 0; vertical-align:bottom; }
+  table.data td { border-bottom:1px solid var(--rule); padding:6px 8px 6px 0; vertical-align:top; }
+  table.data .n { text-align:right; font-variant-numeric:tabular-nums; padding-right:0; }
+  .mini { display:inline-block; width:60px; height:6px; background:var(--accent-soft); margin-right:8px; vertical-align:middle; }
+  .mini i { display:block; height:100%; background:var(--accent); }
+  ol.steps { counter-reset:step; list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  ol.steps li::before { counter-increment:step; content:counter(step); display:block; font-size:24px; font-weight:700; color:var(--accent); }
+  ol.steps b { display:block; }
+  ol.steps span { color:var(--muted); font-size:14px; }
+  .note { font-size:13px; color:var(--muted); }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  sup a { text-decoration:none; color:var(--accent); }
+  ol.sources { font-size:13px; }
+  ol.sources small { color:var(--muted); }
+  button.print { float:right; }
+  a.back { text-decoration:none; }
+  svg.flow { width:100%; height:auto; max-width:760px; }
+  svg.flow text { font:600 13px system-ui, sans-serif; fill:var(--ink); }
+  svg.flow .sub { font-weight:400; font-size:11px; fill:var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <button class="print" onclick="window.print()">Print</button>
+    <p class="eyebrow">Riverbend · Mobility office · sample report</p>
+    <h1>One year of bike counts: where Riverbend rides, and when</h1>
+    <p class="lead">Eighteen counters logged 2.2 million bike trips in 2025. Mill Bridge carries the most; Hill Road the fewest. Three in five trips happen on a working day.</p>
+    <div class="stats">
+      <div class="stat"><b>2.2 million</b><span>bike trips counted in 2025</span></div>
+      <div class="stat"><b>18</b><span>counters, 10 more than in 2023</span></div>
+      <div class="stat"><b>58%</b><span>of trips on a working day<sup id="r2"><a href="#s2">2</a></sup></span></div>
+      <div class="stat"><b>June</b><span>busiest month: 251,000 trips</span></div>
+    </div>
+    <nav class="toc" aria-label="Contents">
+      <a href="#counts">1 The counts</a>
+      <a href="#routes">2 The routes</a>
+      <a href="#method">3 How a trip is counted</a>
+      <a href="#appendix">Appendix</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <section id="counts">
+    <p class="label">Part 1</p>
+    <h2>The counts</h2>
+    <p>The city's counters sit on the bridges, the canal path and the main squares. Each one logs every bike that passes, in both directions, day and night<sup id="r1"><a href="#s1">1</a></sup>. This report gives the totals for 2025 and compares the busiest places.</p>
+    <p>A counter does not know who rides or why. Two trips by one person count as two. The national travel survey<sup><a href="#s2">2</a></sup><sup id="r3"><a href="#s3">3</a></sup> is used where the purpose of a trip matters.</p>
+    <h3 id="by-counter">Trips per counter in 2025, the eight busiest</h3>
+    <div class="bars">
+      <div class="bar"><span class="name">Mill Bridge</span><span class="val">412,000</span><span class="track"><span class="fill" style="width:96%"></span></span></div>
+      <div class="bar"><span class="name">Harbour Quay</span><span class="val">388,000</span><span class="track"><span class="fill" style="width:91%"></span></span></div>
+      <div class="bar"><span class="name">Station Square</span><span class="val">351,000</span><span class="track"><span class="fill" style="width:82%"></span></span></div>
+      <div class="bar"><span class="name">Canal Path east</span><span class="val">297,000</span><span class="track"><span class="fill" style="width:69%"></span></span></div>
+      <div class="bar"><span class="name">Old Market</span><span class="val">244,000</span><span class="track"><span class="fill" style="width:57%"></span></span></div>
+      <div class="bar"><span class="name">University Gate</span><span class="val">231,000</span><span class="track"><span class="fill" style="width:54%"></span></span></div>
+      <div class="bar"><span class="name">Canal Path west</span><span class="val">198,000</span><span class="track"><span class="fill" style="width:46%"></span></span></div>
+      <div class="bar"><span class="name">Hill Road</span><span class="val">87,000</span><span class="track"><span class="fill" style="width:20%"></span></span></div>
+    </div>
+    <p class="note">Rounded to the nearest thousand. The other ten counters logged fewer than 60,000 trips each; see the <a href="#appendix">Appendix</a>.</p>
+    <h3>When people ride</h3>
+    <div class="stack" role="img" aria-label="Trips by part of the week">
+      <i style="flex:58; background:var(--accent)"></i><i style="flex:27; background:var(--good)"></i><i style="flex:15; background:var(--grey)"></i>
+    </div>
+    <p class="legend"><span><i style="background:var(--accent)"></i>Working days <b>58%</b></span><span><i style="background:var(--good)"></i>Saturdays <b>27%</b></span><span><i style="background:var(--grey)"></i>Sundays and holidays <b>15%</b></span></p>
+    <p class="note">Share of all trips in 2025. A holiday on a working day is counted with Sundays.</p>
+    <p>Rain matters less than expected. On the 61 days with more than 5 <abbr title="millimetres">mm</abbr> of rain, counts fell by 19% against dry days in the same month. <mark>Cold matters more</mark>: below 2 °C, counts fell by a third.</p>
+  </section>
+
+  <section id="routes">
+    <p class="label">Part 2</p>
+    <h2>The routes</h2>
+    <p>A route is a pair of counters that many riders pass within half an hour. Eight routes carry most of the paired trips. Riding time is the middle value of all paired trips, lights and bridge openings included.</p>
+    <h3>The eight routes, by paired trips in 2025</h3>
+    <table class="data">
+      <thead><tr><th>Route</th><th class="n">Length</th><th class="n">Riding time</th><th class="n">Paired trips</th></tr></thead>
+      <tbody>
+        <tr><td>Mill Bridge to Station Square</td><td class="n">2.1 km</td><td class="n">9 min</td><td class="n"><span class="mini"><i style="width:88%"></i></span>61,000</td></tr>
+        <tr><td>Harbour Quay to Old Market</td><td class="n">1.4 km</td><td class="n">7 min</td><td class="n"><span class="mini"><i style="width:70%"></i></span>48,000</td></tr>
+        <tr><td>Canal Path, full length</td><td class="n">5.8 km</td><td class="n">22 min</td><td class="n"><span class="mini"><i style="width:64%"></i></span>44,000</td></tr>
+        <tr><td>University Gate to Mill Bridge</td><td class="n">3.0 km</td><td class="n">13 min</td><td class="n"><span class="mini"><i style="width:57%"></i></span>39,000</td></tr>
+        <tr><td>Station Square to Hill Road</td><td class="n">2.6 km</td><td class="n">15 min</td><td class="n"><span class="mini"><i style="width:25%"></i></span>17,000</td></tr>
+        <tr><td>Old Market to University Gate</td><td class="n">1.9 km</td><td class="n">9 min</td><td class="n"><span class="mini"><i style="width:45%"></i></span>31,000</td></tr>
+        <tr><td>Harbour Quay loop</td><td class="n">4.2 km</td><td class="n">17 min</td><td class="n"><span class="mini"><i style="width:39%"></i></span>27,000</td></tr>
+        <tr><td>Hill Road to Canal Path west</td><td class="n">3.3 km</td><td class="n">16 min</td><td class="n"><span class="mini"><i style="width:17%"></i></span>12,000</td></tr>
+      </tbody>
+    </table>
+    <p class="note">A paired trip: the same direction at both counters within 30 minutes. It cannot tell one rider from another, so it is an estimate.</p>
+    <h3>From a passing bike to a monthly figure</h3>
+    <svg class="flow" viewBox="0 0 760 120" role="img" aria-label="Four steps from left to right: a bike passes the counter; the counter logs a time and a direction; each night the day's log is sent to the city's server; each month the logs are checked and added up.">
+      <g fill="#fff" stroke="#1d5fa8" stroke-width="1.5">
+        <rect x="4" y="30" width="160" height="60" rx="6"/><rect x="202" y="30" width="160" height="60" rx="6"/>
+        <rect x="400" y="30" width="160" height="60" rx="6"/><rect x="598" y="30" width="158" height="60" rx="6"/>
+      </g>
+      <g stroke="#5b667a" stroke-width="1.5" fill="none"><path d="M164 60h34m-8-6 8 6-8 6"/><path d="M362 60h34m-8-6 8 6-8 6"/><path d="M560 60h34m-8-6 8 6-8 6"/></g>
+      <text x="84" y="56" text-anchor="middle">Bike passes</text><text class="sub" x="84" y="74" text-anchor="middle">loop, camera or radar</text>
+      <text x="282" y="56" text-anchor="middle">Counter logs</text><text class="sub" x="282" y="74" text-anchor="middle">time and direction</text>
+      <text x="480" y="56" text-anchor="middle">Nightly upload</text><text class="sub" x="480" y="74" text-anchor="middle">to the city's server</text>
+      <text x="677" y="56" text-anchor="middle">Monthly check</text><text class="sub" x="677" y="74" text-anchor="middle">gaps filled, totals made</text>
+    </svg>
+    <p>No picture is stored: a camera counter keeps only the count. The checks behind the monthly figure are listed in <a href="#method">Part 3</a>.</p>
+  </section>
+
+  <section id="method">
+    <p class="label">Part 3</p>
+    <h2>How a trip is counted</h2>
+    <ol class="steps">
+      <li><b>Count</b><span>Every bike over the sensor adds one, with the time and the direction.</span></li>
+      <li><b>Check</b><span>A day with a gap of more than two hours is marked and filled from the same weekday of the weeks around it.</span></li>
+      <li><b>Publish</b><span>Monthly totals go on the open data page<sup id="r4"><a href="#s4">4</a></sup>, rounded to the nearest thousand.</span></li>
+    </ol>
+    <p><span class="vh">List of limits. </span>What the figures cannot say:</p>
+    <ul>
+      <li><b>Who rides.</b> A counter logs a bike, not a person.</li>
+      <li><b>Why.</b> Work, school and leisure look the same to a sensor.
+        <ul>
+          <li>The travel survey fills this gap once a year.</li>
+          <li>It asks 1,900 residents.</li>
+        </ul>
+      </li>
+      <li><b>Trips off the network.</b> A ride that passes no counter is not in this report.</li>
+    </ul>
+    <p>In 2025, 41 counter-days out of 6,570 were filled in this way: 0.6%. One rider at the public meeting put the limit plainly: <q>the counter sees my bike, not me</q>.</p>
+  </section>
+
+  <section id="appendix">
+    <h2>Appendix: the figures behind the report</h2>
+    <h3>Trips per month, all counters</h3>
+    <table class="data">
+      <thead><tr><th>Month</th><th class="n">All trips</th><th class="n">Working days</th><th class="n">Weekends and holidays</th><th class="n">Per day</th></tr></thead>
+      <tbody>
+        <tr><td>January</td><td class="n">118,000</td><td class="n">68,000</td><td class="n">50,000</td><td class="n">3,933</td></tr>
+        <tr><td>February</td><td class="n">124,000</td><td class="n">72,000</td><td class="n">52,000</td><td class="n">4,133</td></tr>
+        <tr><td>March</td><td class="n">161,000</td><td class="n">93,000</td><td class="n">68,000</td><td class="n">5,367</td></tr>
+        <tr><td>April</td><td class="n">197,000</td><td class="n">114,000</td><td class="n">83,000</td><td class="n">6,567</td></tr>
+        <tr><td>May</td><td class="n">233,000</td><td class="n">135,000</td><td class="n">98,000</td><td class="n">7,767</td></tr>
+        <tr><td>June</td><td class="n">251,000</td><td class="n">146,000</td><td class="n">105,000</td><td class="n">8,367</td></tr>
+        <tr><td>July</td><td class="n">246,000</td><td class="n">143,000</td><td class="n">103,000</td><td class="n">8,200</td></tr>
+        <tr><td>August</td><td class="n">229,000</td><td class="n">133,000</td><td class="n">96,000</td><td class="n">7,633</td></tr>
+        <tr><td>September</td><td class="n">224,000</td><td class="n">130,000</td><td class="n">94,000</td><td class="n">7,467</td></tr>
+        <tr><td>October</td><td class="n">188,000</td><td class="n">109,000</td><td class="n">79,000</td><td class="n">6,267</td></tr>
+        <tr><td>November</td><td class="n">142,000</td><td class="n">82,000</td><td class="n">60,000</td><td class="n">4,733</td></tr>
+        <tr><td>December</td><td class="n">95,000</td><td class="n">55,000</td><td class="n">40,000</td><td class="n">3,167</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Working days and weekends are 58% and 42% of each month's total, the share of the whole year.</p>
+    <h3>The counters</h3>
+    <table class="data">
+      <thead><tr><th>Code</th><th>Place</th><th>Where exactly</th><th>Kind of sensor</th><th class="n">Counting since</th></tr></thead>
+      <tbody>
+        <tr><td><code>C01</code></td><td>Mill Bridge</td><td>Bridge deck, both directions</td><td>induction loop</td><td class="n">March 2023</td></tr>
+        <tr><td><code>C02</code></td><td>Harbour Quay</td><td>Quay promenade</td><td>induction loop</td><td class="n">March 2023</td></tr>
+        <tr><td><code>C03</code></td><td>Station Square</td><td>North entrance</td><td>camera</td><td class="n">June 2023</td></tr>
+        <tr><td><code>C04</code></td><td>Canal Path east</td><td>Lock 4</td><td>induction loop</td><td class="n">June 2023</td></tr>
+        <tr><td><code>C05</code></td><td>Old Market</td><td>Market hall corner</td><td>camera</td><td class="n">September 2023</td></tr>
+        <tr><td><code>C06</code></td><td>University Gate</td><td>Main gate</td><td>induction loop</td><td class="n">September 2023</td></tr>
+        <tr><td><code>C07</code></td><td>Canal Path west</td><td>Footbridge</td><td>induction loop</td><td class="n">January 2024</td></tr>
+        <tr><td><code>C08</code></td><td>Hill Road</td><td>Top of the climb</td><td>radar</td><td class="n">January 2024</td></tr>
+        <tr><td><code>C09</code></td><td>Riverside Park</td><td>South gate</td><td>radar</td><td class="n">April 2024</td></tr>
+        <tr><td><code>C10</code></td><td>Ferry Landing</td><td>Ticket office</td><td>camera</td><td class="n">April 2024</td></tr>
+        <tr><td><code>C11</code></td><td>Library Steps</td><td>Ramp</td><td>induction loop</td><td class="n">July 2024</td></tr>
+        <tr><td><code>C12</code></td><td>Tannery Lane</td><td>School crossing</td><td>radar</td><td class="n">July 2024</td></tr>
+        <tr><td><code>C13</code></td><td>North Dock</td><td>Gate 2</td><td>camera</td><td class="n">October 2024</td></tr>
+        <tr><td><code>C14</code></td><td>Weir Street</td><td>Bus stop</td><td>induction loop</td><td class="n">October 2024</td></tr>
+        <tr><td><code>C15</code></td><td>Botanic Garden</td><td>East entrance</td><td>radar</td><td class="n">January 2025</td></tr>
+        <tr><td><code>C16</code></td><td>Granary Yard</td><td>Archway</td><td>camera</td><td class="n">January 2025</td></tr>
+        <tr><td><code>C17</code></td><td>Sluice Walk</td><td>Midpoint</td><td>induction loop</td><td class="n">March 2025</td></tr>
+        <tr><td><code>C18</code></td><td>Foundry Row</td><td>Corner with Mill Street</td><td>radar</td><td class="n">March 2025</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Codes as on the open data page. A radar counter also counts in the dark and in snow.</p>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li id="s1"><a href="https://example.org/riverbend/counters">Bike counters: places and sensors</a> (Riverbend mobility office, opened <time datetime="2026-01-02">2 January 2026</time>) <a class="back" href="#r1" aria-label="Back to the text">↩</a></li>
+      <li id="s2"><a href="https://example.org/travel-survey-2025">National travel survey 2025</a> (Statistics office, 14 November 2025) <small>Trip purpose by weekday.</small> <a class="back" href="#r2" aria-label="Back to the text">↩</a></li>
+      <li id="s3"><a href="https://example.com/cycling-and-weather">Cycling and weather: a ten-city comparison</a> (Transport Review, March 2024) <a class="back" href="#r3" aria-label="Back to the text">↩</a></li>
+      <li id="s4"><a href="https://example.org/riverbend/open-data">Open data: monthly bike counts</a> (Riverbend, updated monthly) <a class="back" href="#r4" aria-label="Back to the text">↩</a></li>
+    </ol>
+  </section>
+</div>
+</body>
+</html>

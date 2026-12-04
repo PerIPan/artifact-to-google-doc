@@ -1,0 +1,71 @@
+{
+ "viewport": 1000,
+ "content_width": 916,
+ "shots": [
+  {
+   "n": 0,
+   "selector": "svg.flow",
+   "file": "shots/0.png",
+   "width": 760,
+   "height": 120,
+   "label": "Four steps from left to right: a bike passes the counter; the counter logs a time and a direction; each night the day's log is sent to the city's server; each month the logs are checked and added up."
+  }
+ ],
+ "tables": [
+  {
+   "n": 0,
+   "cls": "data",
+   "width": 860,
+   "cols": [
+    399.875,
+    89.96875,
+    137.515625,
+    232.640625
+   ],
+   "head": [
+    "Route",
+    "Length",
+    "Riding time",
+    "Paired trips"
+   ]
+  },
+  {
+   "n": 1,
+   "cls": "data",
+   "width": 860,
+   "cols": [
+    168.875,
+    119.4375,
+    174.015625,
+    300.984375,
+    96.6875
+   ],
+   "head": [
+    "Month",
+    "All trips",
+    "Working days",
+    "Weekends and holidays",
+    "Per day"
+   ]
+  },
+  {
+   "n": 2,
+   "cls": "data",
+   "width": 860,
+   "cols": [
+    61.4375,
+    173.90625,
+    297.546875,
+    155.859375,
+    171.25
+   ],
+   "head": [
+    "Code",
+    "Place",
+    "Where exactly",
+    "Kind of sensor",
+    "Counting since"
+   ]
+  }
+ ]
+}
